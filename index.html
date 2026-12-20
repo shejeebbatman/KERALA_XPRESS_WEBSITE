@@ -1,459 +1,452 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kerala Xpress | Pan-India Courier Services</title>
-    <meta name="description" content="Kerala Xpress provides reliable Pan-India courier services, COD management, real-time tracking and shipping solutions for e-commerce sellers.">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kerala Xpress | Pan-India Courier Services</title>
+<meta name="description" content="Kerala Xpress provides reliable Pan-India courier services, COD management, real-time tracking and shipping solutions for e-commerce sellers.">
+<meta property="og:title" content="Kerala Xpress | Pan-India Courier Services">
+<meta property="og:description" content="Free pickup, 48-hour COD remittance and live tracking for e-commerce sellers.">
+<meta property="og:image" content="images/kerala-xpress-logo.png">
+<link rel="icon" href="images/kerala-xpress-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+/* Kerala Xpress homepage: one font, one palette, light/dark section rhythm */
+:root{--navy:#0B1F44;--navy2:#13306B;--red:#E52432;--ink:#1B2A41;--muted:#5C6B82;--bg:#F5F7FB;--line:#E1E7F0;--white:#fff;--r:14px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit}button,input,textarea{font:inherit}
+.wrap{width:min(100% - 40px,1180px);margin-inline:auto}
+section{padding:88px 0}
+h1,h2,h3,h4{line-height:1.2;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;color:var(--navy);margin-bottom:14px}
+.lead{color:var(--muted);max-width:640px;font-size:16px}
+.head{margin-bottom:46px}.head.center{text-align:center}.head.center .lead{margin-inline:auto}
+.dark{background:var(--navy);color:#E6ECF8}.dark h2{color:#fff}.dark .lead{color:#B9C6DE}
+.alt{background:var(--bg)}
+:focus-visible{outline:3px solid #78A9F5;outline-offset:3px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 28px;border:0;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#c91c29;transform:translateY(-2px)}
+.btn-ghost{color:#fff;border:1.5px solid rgba(255,255,255,.45)}.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy2)}
+
+/* Christmas banner (season only) */
+.xmas{display:none;background:linear-gradient(90deg,#9E1424,#E52432,#9E1424);color:#fff;text-align:center;font-size:13.5px;font-weight:600;padding:9px 16px}
+.xmas.on{display:block}
+
+/* Header */
+header{position:sticky;top:0;z-index:1000;background:rgba(11,31,68,.97);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
+.logo img{height:52px;width:auto;object-fit:contain}
+nav{display:flex;align-items:center;gap:26px}
+nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;opacity:.88;transition:opacity .2s}
+nav a:hover{opacity:1}
+nav .login{background:var(--red);padding:11px 20px;border-radius:9px;opacity:1}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.3);border-radius:10px;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+
+/* Hero */
+.hero{position:relative;padding:96px 0 0;color:#fff;background:linear-gradient(100deg,rgba(7,20,46,.62),rgba(11,31,68,.12)),url("images/courier-banner.jpg") center/cover}
+.hero h1{font-size:clamp(38px,5.4vw,66px);font-weight:800;max-width:760px;margin-bottom:20px}
+.hero h1 em{font-style:normal;color:#FF6B78}
+.hero p.lead{color:#CBD6EB;font-size:18px;margin-bottom:32px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.track-card{margin-top:64px;transform:translateY(50%);background:#fff;color:var(--ink);border-radius:18px;padding:26px;box-shadow:0 24px 60px rgba(7,20,46,.28)}
+.track-card h2{font-size:20px;margin-bottom:14px}
+.track-row{display:flex;gap:12px}
+.track-row input{flex:1;min-width:0;height:56px;padding:0 18px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;background:#FAFBFD}
+.track-row input:focus{border-color:var(--navy2);outline:none;box-shadow:0 0 0 4px rgba(19,48,107,.12)}
+.track-row .btn{height:56px}
+.track-err{color:var(--red);font-size:13.5px;font-weight:600;margin-top:10px;min-height:20px}
+.after-hero{padding-top:100px}
+
+/* India Post + stats */
+.trust{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:40px;color:var(--muted);font-weight:600;font-size:14px}
+.trust img{height:42px;width:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stat strong{display:block;font-size:34px;font-weight:800;color:var(--navy)}
+.stat span{color:var(--muted);font-size:14px}
+
+/* Services */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;transition:box-shadow .25s,border-color .25s}
+.card:hover{box-shadow:0 14px 34px rgba(11,31,68,.09);border-color:#C9D6EA}
+.ico{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:#E9EFFA;color:var(--navy2);font-size:20px;margin-bottom:16px}
+.card h3{font-size:17px;color:var(--navy);margin-bottom:8px;font-weight:700}
+.card p{color:var(--muted);font-size:14.5px}
+
+/* Seller portal split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.checks{display:grid;gap:14px;margin:26px 0 32px;list-style:none}
+.checks li{display:flex;gap:12px;color:#D5DEF0;font-size:15px}
+.checks i{color:#FF6B78;margin-top:5px}
+.panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:30px}
+.panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mini{background:rgba(255,255,255,.07);border-radius:12px;padding:20px}
+.mini i{color:#8FB6FF;font-size:20px;margin-bottom:10px}
+.mini h4{font-size:15px;color:#fff;margin-bottom:4px}.mini p{font-size:13px;color:#B9C6DE}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+.step{position:relative;padding-top:58px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--navy);color:#fff;font-weight:800}
+.step h3{font-size:17px;color:var(--navy);margin-bottom:6px}.step p{color:var(--muted);font-size:14.5px}
+
+/* Clients */
+.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.logo-chip{display:flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13.5px;font-weight:600;color:var(--navy)}
+.logo-chip img{width:30px;height:30px;object-fit:contain;border-radius:50%}
+.logo-chip b{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--navy);color:#fff;font-size:12px}
+.logo-chip small{font-size:11px;color:#1B8A5A;font-weight:700}
+
+/* About */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.about p{color:var(--muted);margin-bottom:14px}.about strong{color:var(--navy)}
+.about-list{display:grid;gap:14px}
+.about-list .card{display:flex;gap:16px;padding:22px}.about-list .ico{margin:0;flex-shrink:0}
+
+/* FAQ */
+.faq{max-width:820px;margin-inline:auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border:0;background:none;text-align:left;font-weight:700;font-size:16px;color:var(--navy);cursor:pointer}
+.faq-q i{transition:transform .25s;color:var(--red)}
+.faq-item.active .faq-q i{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.faq-a p{overflow:hidden;padding:0 24px;color:var(--muted);font-size:15px}
+.faq-item.active .faq-a{grid-template-rows:1fr}.faq-item.active .faq-a p{padding-bottom:22px}
+
+/* CTA */
+.cta{text-align:center;background:linear-gradient(rgba(11,31,68,.45),rgba(11,31,68,.45)),url("images/shipping-cta.jpg") center/cover;color:#fff}
+.cta h2{color:#fff}.cta p{color:#C9D5EC;margin:0 auto 28px;max-width:560px}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.info{display:grid;gap:14px;margin-top:26px}
+.info div{display:flex;gap:14px;align-items:flex-start}
+.info i{width:40px;height:40px;flex-shrink:0;display:grid;place-items:center;border-radius:10px;background:#E9EFFA;color:var(--navy2)}
+.info h4{font-size:14px;color:var(--navy)}.info p{font-size:14px;color:var(--muted)}
+form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:14px}
+form label{font-size:13.5px;font-weight:700;color:var(--navy)}
+form input,form textarea{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:10px;background:#FAFBFD;margin-top:6px}
+form input:focus,form textarea:focus{border-color:var(--navy2);outline:none}
+.map{margin-top:40px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.map iframe{width:100%;height:340px;border:0;display:block}
+
+/* Footer */
+footer{background:#07152F;color:#AEBBD3;padding:64px 0 24px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer h4{color:#fff;font-size:15px;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:9px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.flogo img{height:46px;margin-bottom:14px}
+.social{display:flex;gap:10px;margin-top:16px}
+.social a{width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);border-radius:50%;color:#fff}
+.social a:hover{background:var(--red);border-color:var(--red)}
+.fbottom{display:flex;justify-content:space-between;gap:16px;padding-top:22px;font-size:13px}
+
+/* Floating */
+.wa{position:fixed;right:20px;bottom:20px;z-index:1100;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:#20B96B;color:#fff;font-size:29px;text-decoration:none;box-shadow:0 8px 22px rgba(32,185,107,.35)}
+#kxSnow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:900}
+.flake{position:absolute;top:-20px;color:#fff;animation:fall linear infinite;will-change:transform;text-shadow:0 0 4px rgba(11,31,68,.4)}
+@keyframes fall{0%{transform:translate3d(0,-20px,0) rotate(0)}50%{transform:translate3d(30px,50vh,0) rotate(180deg)}100%{transform:translate3d(-20px,110vh,0) rotate(360deg)}}
+
+/* Reveal: simple, once */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+
+@media(max-width:960px){
+  .grid3{grid-template-columns:1fr 1fr}.split,.about,.contact{grid-template-columns:1fr;gap:36px}
+  .steps{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:820px){
+  .menu-btn{display:block}
+  nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--navy);padding:8px 20px 20px;display:none}
+  nav.open{display:flex}nav a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  nav .login{text-align:center;margin-top:12px;border:0}
+}
+@media(max-width:600px){
+  .after-hero{padding-top:160px}
+  section{padding:64px 0}.hero{padding-top:64px}
+  .grid3,.steps,.panel-grid,.fgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
+  .track-row{flex-direction:column}.track-row .btn{width:100%;justify-content:center}
+  .fbottom{flex-direction:column;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){#kxSnow{display:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+</style>
 </head>
 <body>
-<div class="kx-scroll-progress" aria-hidden="true"><span id="kxScrollProgress"></span></div>
+
+<div class="xmas" id="xmas">🎄 Merry Christmas &amp; Happy New Year from Kerala Xpress! Ship early for holiday deliveries.</div>
 
 <header>
-    <a href="/" class="logo"><img src="images/kerala-xpress-logo.png" alt="Kerala Xpress Logo"></a>
-    <nav>
-        <a href="#">Home</a>
-        <a href="#about">About Us</a>
-        <a href="#services">Services</a>
-        <a href="#tracking">Tracking</a>
-        <a href="price-chart.html">Price Chart</a>
-        <a href="reviews.html">Reviews</a>
-        <a href="#contact">Contact</a>
-        <a href="https://erp.keralaxpress.com/web/login" target="_blank" rel="noopener noreferrer" class="login-btn">
-            <span>Seller Login</span><i class="fas fa-arrow-right"></i>
-        </a>
+  <div class="wrap nav">
+    <a href="index.html" class="logo"><img src="images/kerala-xpress-logo.png" alt="Kerala Xpress"></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+    <nav id="nav">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#tracking">Tracking</a>
+      <a href="price-chart.html">Price Chart</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="careers.html">Careers</a>
+      <a href="#contact">Contact</a>
+      <a href="https://erp.keralaxpress.com/web/login" target="_blank" rel="noopener noreferrer" class="login">Seller Login</a>
     </nav>
+  </div>
 </header>
 
-<section class="hero">
-    <div class="hero-content">
-        <h1>Delivering Your Promises,<br><span>On Time.</span></h1>
-        <div class="hero-buttons">
-            <a href="https://erp.keralaxpress.com/seller/signup" target="_blank" rel="noopener noreferrer" class="register-btn">
-                Register Now <i class="fas fa-arrow-right"></i>
-            </a>
-        </div>
+<main>
+<section class="hero" style="padding-bottom:0">
+  <div class="wrap">
+    <h1>Delivering your promises, <em>on time.</em></h1>
+    <p class="lead">Pan-India courier with free pickup, COD remittance within 48 hours and live shipment tracking.</p>
+    <div class="hero-btns">
+      <a class="btn btn-red" href="https://erp.keralaxpress.com/seller/signup" target="_blank" rel="noopener noreferrer">Register as a seller</a>
+      <a class="btn btn-ghost" href="price-chart.html">View price chart</a>
     </div>
+    <div class="track-card" id="tracking">
+      <h2>Track your shipment</h2>
+      <div class="track-row">
+        <input type="text" id="trackingNumber" placeholder="Enter AWB / tracking number" aria-label="AWB or tracking number">
+        <button type="button" class="btn btn-red" id="trackButton">Track now</button>
+      </div>
+      <div class="track-err" id="trackErr" role="alert"></div>
+    </div>
+  </div>
 </section>
 
-<!-- INDIA POST PARTNERSHIP -->
-<div class="india-partnership-box">
-    <span class="partnership-title">OFFICIAL PARTNERSHIP</span>
-    <span class="partnership-divider"></span>
-    <img src="images/India-post-logo.jpg" alt="India Post">
-    
-</div>
-
-<!-- TRACKING SECTION -->
-<section class="kx-track-section" id="tracking">
-    <div class="kx-track-wrapper">
-        <div class="kx-track-heading">
-            <h2>Track Your <span>Shipment</span></h2>
-            <div class="kx-track-line"></div>
-        </div>
-        <div class="kx-track-card">
-            <div class="kx-track-input-box">
-                <input type="text" id="trackingNumber" placeholder="Enter AWB / Tracking Number" aria-label="AWB or tracking number">
-                <button type="button" id="trackButton">TRACK NOW <span>→</span></button>
-            </div>
-        </div>
+<section class="after-hero" style="padding-bottom:70px">
+  <div class="wrap">
+    <div class="trust rv"><span>Official partner of</span><img src="images/India-post-logo.jpg" alt="India Post"></div>
+    <div class="stats rv">
+      <div class="stat"><strong>500+</strong><span>Business clients</span></div>
+      <div class="stat"><strong>Pan-India</strong><span>Delivery network</span></div>
+      <div class="stat"><strong>48 hrs</strong><span>COD remittance</span></div>
+      <div class="stat"><strong>Free</strong><span>Doorstep pickup</span></div>
     </div>
+  </div>
 </section>
 
-<!-- SERVICES SECTION -->
-<section class="services-section" id="services">
-    <div class="services-heading">
-        <h2>Why Choose Kerala Xpress</h2>
-        <p>Reliable courier services and powerful shipping management tools to simplify your operations and grow your business.</p>
+<section class="alt" id="services">
+  <div class="wrap">
+    <div class="head center rv"><h2>Why choose Kerala Xpress</h2><p class="lead">Reliable courier services built for modern e-commerce sellers across India.</p></div>
+    <div class="grid3">
+      <div class="card rv"><div class="ico"><i class="fa-solid fa-truck-fast"></i></div><h3>Pan-India delivery</h3><p>Reach customers across India through our reliable courier network.</p></div>
+      <div class="card rv"><div class="ico"><i class="fa-solid fa-house"></i></div><h3>Free pickup</h3><p>Free pickup from your home, office or business location across Kerala.</p></div>
+      <div class="card rv"><div class="ico"><i class="fa-solid fa-wallet"></i></div><h3>COD management</h3><p>Cash on Delivery shipments with COD remittance within 48 hours.</p></div>
+      <div class="card rv"><div class="ico"><i class="fa-solid fa-location-dot"></i></div><h3>Real-time tracking</h3><p>Follow every shipment from pickup to final delivery online.</p></div>
+      <div class="card rv"><div class="ico"><i class="fa-solid fa-tags"></i></div><h3>Label generation</h3><p>Generate, download and print shipping labels with tracking barcodes.</p></div>
+      <div class="card rv"><div class="ico"><i class="fa-solid fa-headset"></i></div><h3>Dedicated support</h3><p>Priority help and fast resolution for all your delivery queries.</p></div>
     </div>
-
-    <div class="service-category">
-        <div class="category-title">
-            <h3>Complete Solutions for Your Business</h3>
-            <p>Designed specifically for modern e-commerce sellers across India.</p>
-        </div>
-        <div class="services-grid">
-            <div class="service-card"><div class="service-icon"><i class="fa-solid fa-truck-fast"></i></div><h4>PAN-INDIA DELIVERY</h4><p>Deliver your shipments across India with our reliable courier network. Expand your business reach.</p></div>
-            <div class="service-card"><div class="service-icon"><i class="fa-solid fa-house"></i></div><h4>FREE PICKUP</h4><p>Convenient free pickup directly from your home, office or business location across Kerala.</p></div>
-            <div class="service-card"><div class="service-icon"><i class="fa-solid fa-wallet"></i></div><h4>COD MANAGEMENT</h4><p>Manage Cash on Delivery shipments with faster COD remittance within 48 hours.</p></div>
-            <div class="service-card"><div class="service-icon"><i class="fa-solid fa-location-dot"></i></div><h4>REAL-TIME TRACKING</h4><p>Track your shipments from pickup to final delivery through our convenient online tracking system.</p></div>
-            <div class="service-card"><div class="service-icon"><i class="fa-solid fa-tags"></i></div><h4>COURIER LABEL GENERATION</h4><p>Generate, download and print professional shipping labels with tracking numbers and barcodes.</p></div>
-            <div class="service-card"><div class="service-icon"><i class="fa-solid fa-headset"></i></div><h4>DEDICATED SUPPORT</h4><p>Get priority assistance and fast resolution for all your delivery queries.</p></div>
-        </div>
-    </div>
-
-    <div class="service-category seller-category">
-        <div class="category-title"><h3>Our Seller Portal – Features &amp; Facilities</h3></div>
-        <div class="services-grid">
-            <div class="service-card"><div class="service-icon"><i class="fa-solid fa-code"></i></div><h4>SELLER API INTEGRATION</h4><p>Connect your online store and automate order synchronization with Kerala Xpress.</p></div>
-            <div class="service-card"><div class="service-icon"><i class="fa-solid fa-laptop"></i></div><h4>ONLINE BOOKING SOFTWARE</h4><p>Book shipments, manage orders, generate labels and track deliveries through one seller dashboard.</p></div>
-            <div class="service-card"><div class="service-icon"><i class="fa-solid fa-calculator"></i></div><h4>DELIVERY CHARGE CALCULATOR</h4><p>Estimate your shipping costs before booking and plan your delivery expenses.</p></div>
-            <div class="service-card"><div class="service-icon"><i class="fa-solid fa-shop"></i></div><h4>MULTIPLE PICKUP LOCATIONS</h4><p>Manage multiple branches and pickup locations using one Kerala Xpress seller ID.</p></div>
-            <div class="service-card"><div class="service-icon"><i class="fa-solid fa-chart-column"></i></div><h4>REPORTS &amp; COD WALLET</h4><p>View order reports, shipment status summaries and your COD wallet balance.</p></div>
-            <div class="service-card"><div class="service-icon"><i class="fa-solid fa-book-open"></i></div><h4>SELLER LEDGER</h4><p>View all financial transactions, debit and credit entries with Kerala Xpress.</p></div>
-            <div class="service-card"><div class="service-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div><h4>MONTHLY INVOICES</h4><p>Access automatically generated monthly invoices and download previous billing records anytime.</p></div>
-        </div>
-    </div>
+  </div>
 </section>
 
-<!-- INFINITE BUSINESS PARTNERS -->
-<section class="clients-section" aria-label="Kerala Xpress business partners">
-    <div class="clients-container">
-        <div class="clients-heading">
-            <span class="section-tag"><span class="network-live-dot"></span> OUR GROWING CLIENT NETWORK</span>
-            <h2>Trusted by <span>500+ Businesses</span><br>Across India</h2>
-            <h3>A Few of Our Valued Clients</h3>
-        </div>
-        <div class="clients-marquee" id="clientsMarquee">
-            <div class="clients-track" id="clientsTrack"></div>
-        </div>
+<section class="dark">
+  <div class="wrap split">
+    <div class="rv">
+      <h2>One seller portal for your whole shipping operation</h2>
+      <p class="lead">Book, track and reconcile every order from a single dashboard.</p>
+      <ul class="checks">
+        <li><i class="fa-solid fa-circle-check"></i>Seller API integration to sync orders from your online store</li>
+        <li><i class="fa-solid fa-circle-check"></i>Online booking software with labels and order management</li>
+        <li><i class="fa-solid fa-circle-check"></i>Delivery charge calculator to plan costs before booking</li>
+        <li><i class="fa-solid fa-circle-check"></i>Multiple pickup locations under one seller ID</li>
+      </ul>
+      <a class="btn btn-red" href="https://erp.keralaxpress.com/seller/signup" target="_blank" rel="noopener noreferrer">Create seller account</a>
     </div>
+    <div class="panel rv"><div class="panel-grid">
+      <div class="mini"><i class="fa-solid fa-code"></i><h4>Seller API</h4><p>Automatic order sync</p></div>
+      <div class="mini"><i class="fa-solid fa-calculator"></i><h4>Rate calculator</h4><p>Estimate before booking</p></div>
+      <div class="mini"><i class="fa-solid fa-chart-column"></i><h4>Reports &amp; COD wallet</h4><p>Status and balance</p></div>
+      <div class="mini"><i class="fa-solid fa-book-open"></i><h4>Seller ledger</h4><p>Debit and credit entries</p></div>
+      <div class="mini"><i class="fa-solid fa-file-invoice-dollar"></i><h4>Monthly invoices</h4><p>Download anytime</p></div>
+      <div class="mini"><i class="fa-solid fa-shop"></i><h4>Multi-pickup</h4><p>Many branches, one ID</p></div>
+    </div></div>
+  </div>
 </section>
 
-<!-- ABOUT KERALA XPRESS -->
-<section class="about-section" id="about">
-    <div class="about-container">
-        <div class="about-content">
-            <span class="about-label">ABOUT US</span>
-            <h2>About <span>Kerala Xpress</span></h2>
-            <h3>We are the trusted logistics partner for e-commerce sellers nationwide.</h3>
-            <p><strong>Kerala Xpress Logistics</strong> was founded with a single mission: to empower e-commerce sellers, retailers, and D2C brands with enterprise-grade delivery capabilities.</p>
-            <p>What started in Kerala has now grown into a robust national network. Whether you are shipping electronics, fashion, or essential goods, we are the trusted <strong>Pan-India courier service</strong> that helps you scale.</p>
-            <p>With our robust statewide network, advanced route-optimization technology, and dedicated local fulfillment centers, we ensure your packages are delivered safely, securely, and on time.</p>
-            <p>We handle the heavy lifting of logistics, from seamless pickup to last-mile delivery, so you can focus on growing your online business.</p>
-        </div>
-        <div class="about-highlights">
-            <div class="about-card"><i class="fa-solid fa-globe"></i><h4>Pan-India Network</h4><p>Connecting businesses with customers nationwide.</p></div>
-            <div class="about-card"><i class="fa-solid fa-truck-fast"></i><h4>Reliable Delivery</h4><p>From seamless pickup to last-mile delivery.</p></div>
-            <div class="about-card"><i class="fa-solid fa-location-dot"></i><h4>Strong Local Network</h4><p>Dedicated local fulfillment and delivery support.</p></div>
-            <div class="about-card"><i class="fa-solid fa-chart-line"></i><h4>Business Growth</h4><p>Shipping solutions designed to help your business scale.</p></div>
-        </div>
+<section>
+  <div class="wrap">
+    <div class="head center rv"><h2>How it works</h2><p class="lead">From signup to delivery in four steps.</p></div>
+    <div class="steps">
+      <div class="step rv"><h3>Register</h3><p>Create your free seller account online.</p></div>
+      <div class="step rv"><h3>Book</h3><p>Add orders and print labels in the portal.</p></div>
+      <div class="step rv"><h3>Pickup</h3><p>We collect parcels from your location.</p></div>
+      <div class="step rv"><h3>Delivered</h3><p>Track live and receive COD within 48 hours.</p></div>
     </div>
+  </div>
 </section>
 
-<!-- FAQ -->
-<section class="faq-section" id="faq">
-    <div class="faq-container">
-        <div class="faq-header">
-            <span class="faq-tag">HELP &amp; SUPPORT</span>
-            <h2>Frequently Asked Questions</h2>
-            <p>Everything you need to know about shipping with Kerala Xpress.</p>
-        </div>
-        <div class="faq-list">
-            <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Do you provide Cash on Delivery (COD) services?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p>Yes! Kerala Xpress provides Cash on Delivery (COD) services to help sellers offer convenient payment options to their customers. We ensure COD remittance within <strong>48 hours</strong>, helping businesses maintain smooth cash flow.</p></div></div>
-            <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Which locations do you cover?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p>Kerala Xpress provides Pan-India shipping solutions through its delivery network and logistics partnerships, helping businesses reach customers across India. Service availability depends on the destination PIN code.</p></div></div>
-            <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>How can I track my shipments?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p>You can track your shipments through our online tracking portal by entering your unique AWB or tracking number to view the latest shipment status and delivery updates.</p></div></div>
-            <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>What facilities are available in the Kerala Xpress Seller Portal?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p>Our Seller Portal offers order management, shipment creation, AWB generation, tracking, COD management, transaction history, business reports and invoice management through one centralized platform.</p></div></div>
-            <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>How can I register with Kerala Xpress?</span><span class="faq-icon">+</span></button><div class="faq-answer"><p>You can register through our website using the Seller Registration option. Submit your business details to get started with our shipping solutions.</p></div></div>
-        </div>
-    </div>
+<section class="alt">
+  <div class="wrap">
+    <div class="head center rv"><h2>Trusted by 500+ businesses across India</h2><p class="lead">A few of our valued clients.</p></div>
+    <div class="logos" id="logos"></div>
+  </div>
 </section>
 
-<!-- BOTTOM REGISTER SECTION -->
-<section class="service-bottom">
-    <h3>Ready to Simplify Your Shipping?</h3>
-    <p>Join Kerala Xpress and take your business shipping operations to the next level.</p>
-    <a href="https://erp.keralaxpress.com/seller/signup" target="_blank" rel="noopener noreferrer" class="service-register-btn">Register Now <i class="fa-solid fa-arrow-right"></i></a>
+<section id="about">
+  <div class="wrap about">
+    <div class="rv">
+      <h2>About Kerala Xpress</h2>
+      <p><strong>Kerala Xpress Logistics</strong> was founded to give e-commerce sellers, retailers and D2C brands enterprise-grade delivery.</p>
+      <p>What started in Kerala has grown into a national network. Whether you ship electronics, fashion or essentials, we are the trusted <strong>Pan-India courier service</strong> that helps you scale.</p>
+      <p>With route optimization and dedicated local fulfillment centers, we deliver your packages safely and on time, from pickup to last mile.</p>
+    </div>
+    <div class="about-list">
+      <div class="card rv"><div class="ico"><i class="fa-solid fa-globe"></i></div><div><h3>Pan-India network</h3><p>Connecting businesses with customers nationwide.</p></div></div>
+      <div class="card rv"><div class="ico"><i class="fa-solid fa-location-dot"></i></div><div><h3>Strong local network</h3><p>Dedicated fulfillment and delivery support in Kerala.</p></div></div>
+      <div class="card rv"><div class="ico"><i class="fa-solid fa-chart-line"></i></div><div><h3>Built for growth</h3><p>Shipping solutions designed to help your business scale.</p></div></div>
+    </div>
+  </div>
 </section>
 
-<!-- CONTACT -->
-<section class="contact-section" id="contact">
-    <div class="contact-heading">
-        <span>CONTACT US</span>
-        <h2>Let's Connect With <span>Kerala Xpress</span></h2>
-        <p>Reach our logistics experts for shipment tracking, seller onboarding, courier services, and business support.</p>
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="head center rv"><h2>Frequently asked questions</h2></div>
+    <div class="faq">
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Do you provide Cash on Delivery (COD)?<i class="fa-solid fa-plus"></i></button><div class="faq-a"><p>Yes. We provide COD and remit the amount to sellers within 48 hours.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Which locations do you cover?<i class="fa-solid fa-plus"></i></button><div class="faq-a"><p>We ship Pan-India through our network and logistics partners. Availability depends on the destination PIN code.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">How can I track my shipments?<i class="fa-solid fa-plus"></i></button><div class="faq-a"><p>Enter your AWB or tracking number in the tracking box at the top of this page to see the latest status.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">What does the Seller Portal include?<i class="fa-solid fa-plus"></i></button><div class="faq-a"><p>Order management, shipment creation, AWB generation, tracking, COD management, transaction history, reports and invoices in one platform.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">How can I register?<i class="fa-solid fa-plus"></i></button><div class="faq-a"><p>Use the Register button on this page and submit your business details.</p></div></div>
     </div>
-    <div class="contact-wrapper">
-        <div class="contact-info">
-            <div class="contact-card"><i class="fas fa-map-marker-alt"></i><div><h3>Our Office</h3><p>Vazhiyambalam, Bypass NH66,<br>Moonnupeedika, Thrissur 680681,<br>Kerala, India</p></div></div>
-            <div class="contact-card"><i class="fas fa-phone-alt"></i><div><h3>Phone Support</h3><p>+91 94006 62693</p></div></div>
-            <div class="contact-card"><i class="fas fa-envelope"></i><div><h3>Email Address</h3><p>info@keralaxpress.com</p></div></div>
-            <div class="contact-card"><i class="fas fa-clock"></i><div><h3>Business Hours</h3><p>Monday - Saturday<br>9:00 AM - 6:00 PM</p></div></div>
-        </div>
-        <div class="contact-map">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3925.1615501848455!2d76.1405917!3d10.328953400000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba7f58083cee0cf%3A0xbc738f4fbf2e6862!2skerala%20xpress%20e%20com%20services!5e0!3m2!1sen!2sae!4v1796680371481!5m2!1sen!2sae" width="600" height="450" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Kerala Xpress office location"></iframe>
-        </div>
-    </div>
+  </div>
 </section>
 
-<button class="kx-back-top" id="kxBackTop" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<section class="cta">
+  <div class="wrap rv">
+    <h2>Ready to simplify your shipping?</h2>
+    <p>Join Kerala Xpress and take your shipping operations to the next level.</p>
+    <a class="btn btn-red" href="https://erp.keralaxpress.com/seller/signup" target="_blank" rel="noopener noreferrer">Register now</a>
+  </div>
+</section>
 
-<a href="https://wa.me/919400662693?text=Hello%20Kerala%20Xpress,%20I%20need%20assistance." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with Kerala Xpress on WhatsApp">
-    <i class="fab fa-whatsapp"></i><span class="whatsapp-tooltip">Chat With Us</span>
-</a>
-
-<div class="footer-social">
-    <a href="https://www.instagram.com/keralaxpress_courier?lqvp=N2prdDFjbnV6b3Y=" target="_blank" rel="noopener noreferrer" class="footer-social-btn instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-    <a href="https://www.facebook.com/share/1JnbfUbZJ6/" target="_blank" rel="noopener noreferrer" class="footer-social-btn facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-    <a href="https://www.linkedin.com/company/keralaxpress/" target="_blank" rel="noopener noreferrer" class="footer-social-btn linkedin" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-</div>
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div class="rv">
+        <h2>Contact us</h2>
+        <p class="lead">Talk to our team about tracking, seller onboarding or courier services.</p>
+        <div class="info">
+          <div><i class="fas fa-map-marker-alt"></i><span><h4>Office</h4><p>Vazhiyambalam, Bypass NH66, Moonnupeedika, Thrissur 680681, Kerala</p></span></div>
+          <div><i class="fas fa-phone-alt"></i><span><h4>Phone</h4><p><a href="tel:+919400662693">+91 94006 62693</a></p></span></div>
+          <div><i class="fas fa-envelope"></i><span><h4>Email</h4><p><a href="mailto:info@keralaxpress.com">info@keralaxpress.com</a></p></span></div>
+          <div><i class="fas fa-clock"></i><span><h4>Hours</h4><p>Monday to Saturday, 9:00 AM to 6:00 PM</p></span></div>
+        </div>
+      </div>
+      <form id="enquiry" class="rv">
+        <div><label for="fn">Your name</label><input id="fn" required></div>
+        <div><label for="fp">Phone number</label><input id="fp" type="tel" required></div>
+        <div><label for="fm">How can we help?</label><textarea id="fm" rows="4" required></textarea></div>
+        <button class="btn btn-navy" type="submit">Send on WhatsApp</button>
+      </form>
+    </div>
+    <div class="map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3925.1615501848455!2d76.1405917!3d10.328953400000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba7f58083cee0cf%3A0xbc738f4fbf2e6862!2skerala%20xpress%20e%20com%20services!5e0!3m2!1sen!2sae!4v1796680371481!5m2!1sen!2sae" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Kerala Xpress office location"></iframe></div>
+  </div>
+</section>
+</main>
 
 <footer>
-    <div class="footer-content">
-        <p>&copy; 2026 Kerala Xpress Logistics. All rights reserved.</p>
-        <div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="flogo"><img src="images/kerala-xpress-logo.png" alt="Kerala Xpress"><p>Pan-India courier and shipping solutions for e-commerce sellers.</p>
+        <div class="social">
+          <a href="https://www.instagram.com/keralaxpress_courier?lqvp=N2prdDFjbnV6b3Y=" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/share/1JnbfUbZJ6/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.linkedin.com/company/keralaxpress/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div></div>
+      <div><h4>Quick links</h4><ul><li><a href="#about">About</a></li><li><a href="price-chart.html">Price chart</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="careers.html">Careers</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#services">Pan-India delivery</a></li><li><a href="#services">COD management</a></li><li><a href="#tracking">Tracking</a></li><li><a href="https://erp.keralaxpress.com/web/login" target="_blank" rel="noopener noreferrer">Seller login</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li>Moonnupeedika, Thrissur, Kerala</li><li><a href="tel:+919400662693">+91 94006 62693</a></li><li><a href="mailto:info@keralaxpress.com">info@keralaxpress.com</a></li></ul></div>
     </div>
+    <div class="fbottom"><span>&copy; 2026 Kerala Xpress Logistics. All rights reserved.</span><span><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms of Service</a></span></div>
+  </div>
 </footer>
 
+<a href="https://wa.me/919400662693?text=Hello%20Kerala%20Xpress,%20I%20need%20assistance." class="wa" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<div id="kxSnow" aria-hidden="true"></div>
+
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded",function(){
+  /* Mobile menu */
+  var nav=document.getElementById("nav"),mb=document.getElementById("menuBtn");
+  mb.addEventListener("click",function(){var o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
+  nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open")})});
 
-    /* PREMIUM MOTION: scroll progress, reveal-on-scroll and back-to-top */
-    const progressBar = document.getElementById("kxScrollProgress");
-    const backTop = document.getElementById("kxBackTop");
-    const updateScrollUI = () => {
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-        if (progressBar) progressBar.style.width = `${progress}%`;
-        if (backTop) backTop.classList.toggle("visible", window.scrollY > 520);
-    };
-    window.addEventListener("scroll", updateScrollUI, { passive: true });
-    updateScrollUI();
-    backTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  /* Tracking with inline error */
+  var inp=document.getElementById("trackingNumber"),err=document.getElementById("trackErr");
+  function track(){
+    var n=inp.value.trim();
+    if(!n){err.textContent="Please enter your AWB / tracking number.";inp.focus();return}
+    window.location.href="https://erp.keralaxpress.com/track?id="+encodeURIComponent(n);
+  }
+  document.getElementById("trackButton").addEventListener("click",track);
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter")track()});
+  inp.addEventListener("input",function(){err.textContent=""});
 
-    const revealTargets = document.querySelectorAll(
-        ".hero-content, .india-partnership-box, .kx-track-heading, .kx-track-card, .services-heading, .category-title, .clients-heading, .about-content, .about-highlights, .faq-header, .service-bottom, .contact-heading, .contact-info, .contact-map"
-    );
-    if ("IntersectionObserver" in window) {
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("kx-revealed");
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
-        revealTargets.forEach((element, index) => {
-            element.classList.add("kx-reveal");
-            element.style.setProperty("--kx-reveal-delay", `${(index % 3) * 90}ms`);
-            revealObserver.observe(element);
-        });
-    }
+  /* Enquiry form opens WhatsApp */
+  document.getElementById("enquiry").addEventListener("submit",function(e){
+    e.preventDefault();
+    var t="Hello Kerala Xpress,\nName: "+fn.value+"\nPhone: "+fp.value+"\n"+fm.value;
+    window.open("https://wa.me/919400662693?text="+encodeURIComponent(t),"_blank","noopener");
+  });
 
-    /* TRACKING */
-    function trackShipment() {
-        const input = document.getElementById("trackingNumber");
-        const number = input.value.trim();
-        if (!number) {
-            alert("Please enter your AWB / Tracking Number.");
-            input.focus();
-            return;
-        }
-        window.location.href = "https://erp.keralaxpress.com/track?id=" + encodeURIComponent(number);
-    }
+  /* Reveal once */
+  var rv=document.querySelectorAll(".rv");
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});
+    rv.forEach(function(el){io.observe(el)});
+  }else rv.forEach(function(el){el.classList.add("in")});
 
-    document.getElementById("trackButton")?.addEventListener("click", trackShipment);
-    document.getElementById("trackingNumber")?.addEventListener("keydown", function (event) {
-        if (event.key === "Enter") trackShipment();
+  /* FAQ */
+  var items=document.querySelectorAll(".faq-item");
+  items.forEach(function(it){
+    var q=it.querySelector(".faq-q");
+    q.addEventListener("click",function(){
+      var open=!it.classList.contains("active");
+      items.forEach(function(o){o.classList.remove("active");o.querySelector(".faq-q").setAttribute("aria-expanded","false")});
+      if(open){it.classList.add("active");q.setAttribute("aria-expanded","true")}
     });
+  });
 
-    /* SERVICE CARD REVEAL */
-    const serviceCards = document.querySelectorAll(".service-card");
-    if ("IntersectionObserver" in window) {
-        const serviceObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("show");
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.12 });
-        serviceCards.forEach((card, index) => {
-            card.style.transitionDelay = `${(index % 4) * 100}ms`;
-            serviceObserver.observe(card);
-        });
-    } else {
-        serviceCards.forEach(card => card.classList.add("show"));
+  /* Clients */
+  var clients=[["You2shoppy","you2shoppy.png",1],["Find ur gad","find-ur-gad.png",1],["ZENTA TECH","zenta-tech.png",1],["Jaanki by Seetha","jaanki.png"],["perfect home","perfect-home.png"],["Bitna by Binzy","bitna.png"],["Unais M","unais.png"],["NAMMUDE.CART","nammude-cart.png"],["Zee store","zee-store.png"],["Little Carry","little-carry.png"],["Wall ron","wall-ron.png"],["User Cargo","user-cargo.png",1],["Hyzex Store","hyzex.png"],["Fathima PNP","fathima.png"],["I STORE ONLINE","istore.png"],["LAMART GROUP","lamart.png",1],["SHOP HERE EXPRESS","shop-here.png",1],["InstaFone","instafone.png",1],["avelique clothing","avelique.png"],["Mohamed samrood binsaleem","mohamed.png",1],["Syora by Sayu","syora.png",1],["TREND HUB kerala","trend-hub.png"],["Sruthi Praveen","sruthi.png",1]];
+  var box=document.getElementById("logos");
+  clients.forEach(function(c){
+    var chip=document.createElement("div");chip.className="logo-chip";
+    var img=document.createElement("img");img.src="images/partners/"+c[1];img.alt="";img.loading="lazy";
+    img.onerror=function(){var b=document.createElement("b");b.textContent=c[0].split(" ").slice(0,2).map(function(w){return w[0].toUpperCase()}).join("");img.replaceWith(b)};
+    var nm=document.createElement("span");nm.textContent=c[0];
+    chip.append(img,nm);
+    if(c[2]){var s=document.createElement("small");s.textContent="API";chip.appendChild(s)}
+    box.appendChild(chip);
+  });
+
+  /* Christmas season: Dec 15 to Jan 5 only */
+  var d=new Date(),m=d.getMonth(),day=d.getDate();
+  var season=(m===11&&day>=15)||(m===0&&day<=5);
+  var snow=document.getElementById("kxSnow");
+  if(season){
+    document.getElementById("xmas").classList.add("on");
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+      var n=innerWidth<760?14:24;
+      for(var i=0;i<n;i++){
+        var f=document.createElement("span");f.className="flake";f.textContent="❄";
+        f.style.left=Math.random()*100+"%";
+        f.style.fontSize=(9+Math.random()*10)+"px";
+        f.style.opacity=(.45+Math.random()*.4).toFixed(2);
+        f.style.animationDuration=(12+Math.random()*12)+"s";
+        f.style.animationDelay=(-Math.random()*20)+"s";
+        snow.appendChild(f);
+      }
     }
-
-    /* PARTNER DATA */
-    const clients = [
-        { name: "You2shoppy", logo: "you2shoppy.png", api: true },
-        { name: "Find ur gad", logo: "find-ur-gad.png", api: true },
-        { name: "ZENTA TECH", logo: "zenta-tech.png", api: true },
-        { name: "Jaanki by Seetha", logo: "jaanki.png", api: false },
-        { name: "perfect home", logo: "perfect-home.png", api: false },
-        { name: "Bitna by Binzy", logo: "bitna.png", api: false },
-        { name: "Unais M", logo: "unais.png", api: false },
-        { name: "NAMMUDE.CART", logo: "nammude-cart.png", api: false },
-        { name: "Zee store", logo: "zee-store.png", api: false },
-        { name: "Little Carry", logo: "little-carry.png", api: false },
-        { name: "Wall ron", logo: "wall-ron.png", api: false },
-        { name: "User Cargo", logo: "user-cargo.png", api: true },
-        { name: "Hyzex Store", logo: "hyzex.png", api: false },
-        { name: "Fathima PNP", logo: "fathima.png", api: false },
-        { name: "I STORE ONLINE", logo: "istore.png", api: false },
-        { name: "LAMART GROUP", logo: "lamart.png", api: true },
-        { name: "SHOP HERE EXPRESS", logo: "shop-here.png", api: true },
-        { name: "InstaFone", logo: "instafone.png", api: true },
-        { name: "avelique clothing", logo: "avelique.png", api: false },
-        { name: "Mohamed samrood binsaleem", logo: "mohamed.png", api: true },
-        { name: "Syora by Sayu", logo: "syora.png", api: true },
-        { name: "TREND HUB kerala", logo: "trend-hub.png", api: false },
-        { name: "Sruthi Praveen", logo: "sruthi.png", api: true },
-        { name: "More Business Clients", logo: "", api: false, isMore: true }
-    ];
-
-    const clientsTrack = document.getElementById("clientsTrack");
-
-    if (clientsTrack) {
-        function createPartnerGroup(isDuplicate = false) {
-            const group = document.createElement("div");
-            group.className = "clients-group";
-
-            clients.forEach(client => {
-                const card = document.createElement("div");
-                card.className = "client-card";
-
-                const logo = document.createElement("div");
-                logo.className = "client-logo";
-
-                if (client.isMore) {
-                    logo.classList.add("more-clients-logo");
-                    const count = document.createElement("span");
-                    count.textContent = "500+";
-                    logo.appendChild(count);
-                } else {
-                    const img = document.createElement("img");
-                    img.src = `images/partners/${client.logo}`;
-                    img.alt = isDuplicate ? "" : `${client.name} Logo`;
-                    img.loading = "lazy";
-                    img.onerror = function () {
-                        img.style.display = "none";
-                        const fallback = document.createElement("span");
-                        fallback.textContent = client.name.split(" ").filter(Boolean).slice(0, 2).map(word => word[0].toUpperCase()).join("");
-                        logo.appendChild(fallback);
-                    };
-                    logo.appendChild(img);
-                }
-
-                const name = document.createElement("h4");
-                name.textContent = client.name;
-
-                const badge = document.createElement("div");
-                if (client.api) {
-                    badge.className = "api-badge";
-                    const dot = document.createElement("span");
-                    dot.className = "api-dot";
-                    badge.append(dot, document.createTextNode(" API INTEGRATED"));
-                } else {
-                    badge.className = "client-standard";
-                    badge.textContent = client.isMore ? "GROWING NETWORK" : "BUSINESS PARTNER";
-                }
-
-                card.append(logo, name, badge);
-                group.appendChild(card);
-            });
-
-            if (isDuplicate) group.setAttribute("aria-hidden", "true");
-            return group;
-        }
-
-        clientsTrack.appendChild(createPartnerGroup(false));
-        clientsTrack.appendChild(createPartnerGroup(true));
-    }
-
-    /* FAQ REVEAL + ACCORDION */
-    const faqItems = document.querySelectorAll(".faq-item");
-
-    if ("IntersectionObserver" in window) {
-        const faqObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const index = Array.from(faqItems).indexOf(entry.target);
-                    setTimeout(() => entry.target.classList.add("show"), index * 180);
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.15 });
-        faqItems.forEach(item => faqObserver.observe(item));
-    } else {
-        faqItems.forEach(item => item.classList.add("show"));
-    }
-
-    faqItems.forEach(item => {
-        const question = item.querySelector(".faq-question");
-        question.addEventListener("click", function () {
-            const shouldOpen = !item.classList.contains("active");
-            faqItems.forEach(faq => {
-                faq.classList.remove("active");
-                faq.querySelector(".faq-question").setAttribute("aria-expanded", "false");
-            });
-            if (shouldOpen) {
-                item.classList.add("active");
-                question.setAttribute("aria-expanded", "true");
-            }
-        });
-    });
+  }else snow.remove();
 });
 </script>
 </body>
 </html>
-<!-- GENTLE FALLING SNOWFLAKES -->
-<div id="kxSnow" aria-hidden="true"></div>
-
-<style>
-#kxSnow {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 1400;
-}
-
-.kx-snowflake {
-    position: absolute;
-    top: -20px;
-    color: #fff;
-    opacity: .7;
-    text-shadow: 0 0 8px rgba(255,255,255,.8);
-    animation: kxSnowFall linear infinite;
-}
-
-@keyframes kxSnowFall {
-    0% {
-        transform: translate3d(0, -20px, 0) rotate(0deg);
-    }
-    50% {
-        transform: translate3d(35px, 50vh, 0) rotate(180deg);
-    }
-    100% {
-        transform: translate3d(-25px, 110vh, 0) rotate(360deg);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .kx-snowflake {
-        animation: none !important;
-    }
-}
-</style>
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    const snowContainer = document.getElementById("kxSnow");
-
-    if (!snowContainer ||
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        return;
-    }
-
-    const snowflakeCount = 35;
-
-    for (let i = 0; i < snowflakeCount; i++) {
-        const snowflake = document.createElement("span");
-
-        snowflake.className = "kx-snowflake";
-        snowflake.textContent = "❄";
-        snowflake.style.left = Math.random() * 100 + "%";
-        snowflake.style.fontSize = (8 + Math.random() * 12) + "px";
-        snowflake.style.animationDuration = (10 + Math.random() * 12) + "s";
-        snowflake.style.animationDelay = (-Math.random() * 20) + "s";
-        snowflake.style.opacity = 0.3 + Math.random() * 0.5;
-
-        snowContainer.appendChild(snowflake);
-    }
-});
-</script>

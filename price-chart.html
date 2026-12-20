@@ -1,848 +1,329 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Kerala Xpress | Courier Price Chart</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+<meta name="description" content="Kerala Xpress courier price chart. Transparent rates by weight for local, within state, zone/metro and other states. All rates inclusive of GST.">
+<link rel="icon" href="images/kerala-xpress-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
+/* Kerala Xpress homepage: one font, one palette, light/dark section rhythm */
+:root{--navy:#0B1F44;--navy2:#13306B;--red:#E52432;--ink:#1B2A41;--muted:#5C6B82;--bg:#F5F7FB;--line:#E1E7F0;--white:#fff;--r:14px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit}button,input,textarea{font:inherit}
+.wrap{width:min(100% - 40px,1180px);margin-inline:auto}
+section{padding:88px 0}
+h1,h2,h3,h4{line-height:1.2;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;color:var(--navy);margin-bottom:14px}
+.lead{color:var(--muted);max-width:640px;font-size:16px}
+.head{margin-bottom:46px}.head.center{text-align:center}.head.center .lead{margin-inline:auto}
+.dark{background:var(--navy);color:#E6ECF8}.dark h2{color:#fff}.dark .lead{color:#B9C6DE}
+.alt{background:var(--bg)}
+:focus-visible{outline:3px solid #78A9F5;outline-offset:3px}
 
-/* =========================
-   GLOBAL
-========================= */
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 28px;border:0;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#c91c29;transform:translateY(-2px)}
+.btn-ghost{color:#fff;border:1.5px solid rgba(255,255,255,.45)}.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy2)}
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* Christmas banner (season only) */
+.xmas{display:none;background:linear-gradient(90deg,#9E1424,#E52432,#9E1424);color:#fff;text-align:center;font-size:13.5px;font-weight:600;padding:9px 16px}
+.xmas.on{display:block}
+
+/* Header */
+header{position:sticky;top:0;z-index:1000;background:rgba(11,31,68,.97);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
+.logo img{height:52px;width:auto;object-fit:contain}
+nav{display:flex;align-items:center;gap:26px}
+nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;opacity:.88;transition:opacity .2s}
+nav a:hover{opacity:1}
+nav .login{background:var(--red);padding:11px 20px;border-radius:9px;opacity:1}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.3);border-radius:10px;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+
+/* Hero */
+.hero{position:relative;padding:96px 0 0;color:#fff;background:linear-gradient(100deg,rgba(7,20,46,.62),rgba(11,31,68,.12)),url("images/courier-banner.jpg") center/cover}
+.hero h1{font-size:clamp(38px,5.4vw,66px);font-weight:800;max-width:760px;margin-bottom:20px}
+.hero h1 em{font-style:normal;color:#FF6B78}
+.hero p.lead{color:#CBD6EB;font-size:18px;margin-bottom:32px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.track-card{margin-top:64px;transform:translateY(50%);background:#fff;color:var(--ink);border-radius:18px;padding:26px;box-shadow:0 24px 60px rgba(7,20,46,.28)}
+.track-card h2{font-size:20px;margin-bottom:14px}
+.track-row{display:flex;gap:12px}
+.track-row input{flex:1;min-width:0;height:56px;padding:0 18px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;background:#FAFBFD}
+.track-row input:focus{border-color:var(--navy2);outline:none;box-shadow:0 0 0 4px rgba(19,48,107,.12)}
+.track-row .btn{height:56px}
+.track-err{color:var(--red);font-size:13.5px;font-weight:600;margin-top:10px;min-height:20px}
+.after-hero{padding-top:100px}
+
+/* India Post + stats */
+.trust{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:40px;color:var(--muted);font-weight:600;font-size:14px}
+.trust img{height:42px;width:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stat strong{display:block;font-size:34px;font-weight:800;color:var(--navy)}
+.stat span{color:var(--muted);font-size:14px}
+
+/* Services */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;transition:box-shadow .25s,border-color .25s}
+.card:hover{box-shadow:0 14px 34px rgba(11,31,68,.09);border-color:#C9D6EA}
+.ico{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:#E9EFFA;color:var(--navy2);font-size:20px;margin-bottom:16px}
+.card h3{font-size:17px;color:var(--navy);margin-bottom:8px;font-weight:700}
+.card p{color:var(--muted);font-size:14.5px}
+
+/* Seller portal split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.checks{display:grid;gap:14px;margin:26px 0 32px;list-style:none}
+.checks li{display:flex;gap:12px;color:#D5DEF0;font-size:15px}
+.checks i{color:#FF6B78;margin-top:5px}
+.panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:30px}
+.panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mini{background:rgba(255,255,255,.07);border-radius:12px;padding:20px}
+.mini i{color:#8FB6FF;font-size:20px;margin-bottom:10px}
+.mini h4{font-size:15px;color:#fff;margin-bottom:4px}.mini p{font-size:13px;color:#B9C6DE}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+.step{position:relative;padding-top:58px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--navy);color:#fff;font-weight:800}
+.step h3{font-size:17px;color:var(--navy);margin-bottom:6px}.step p{color:var(--muted);font-size:14.5px}
+
+/* Clients */
+.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.logo-chip{display:flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13.5px;font-weight:600;color:var(--navy)}
+.logo-chip img{width:30px;height:30px;object-fit:contain;border-radius:50%}
+.logo-chip b{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--navy);color:#fff;font-size:12px}
+.logo-chip small{font-size:11px;color:#1B8A5A;font-weight:700}
+
+/* About */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.about p{color:var(--muted);margin-bottom:14px}.about strong{color:var(--navy)}
+.about-list{display:grid;gap:14px}
+.about-list .card{display:flex;gap:16px;padding:22px}.about-list .ico{margin:0;flex-shrink:0}
+
+/* FAQ */
+.faq{max-width:820px;margin-inline:auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border:0;background:none;text-align:left;font-weight:700;font-size:16px;color:var(--navy);cursor:pointer}
+.faq-q i{transition:transform .25s;color:var(--red)}
+.faq-item.active .faq-q i{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.faq-a p{overflow:hidden;padding:0 24px;color:var(--muted);font-size:15px}
+.faq-item.active .faq-a{grid-template-rows:1fr}.faq-item.active .faq-a p{padding-bottom:22px}
+
+/* CTA */
+.cta{text-align:center;background:linear-gradient(rgba(11,31,68,.45),rgba(11,31,68,.45)),url("images/shipping-cta.jpg") center/cover;color:#fff}
+.cta h2{color:#fff}.cta p{color:#C9D5EC;margin:0 auto 28px;max-width:560px}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.info{display:grid;gap:14px;margin-top:26px}
+.info div{display:flex;gap:14px;align-items:flex-start}
+.info i{width:40px;height:40px;flex-shrink:0;display:grid;place-items:center;border-radius:10px;background:#E9EFFA;color:var(--navy2)}
+.info h4{font-size:14px;color:var(--navy)}.info p{font-size:14px;color:var(--muted)}
+form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:14px}
+form label{font-size:13.5px;font-weight:700;color:var(--navy)}
+form input,form textarea{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:10px;background:#FAFBFD;margin-top:6px}
+form input:focus,form textarea:focus{border-color:var(--navy2);outline:none}
+.map{margin-top:40px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.map iframe{width:100%;height:340px;border:0;display:block}
+
+/* Footer */
+footer{background:#07152F;color:#AEBBD3;padding:64px 0 24px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer h4{color:#fff;font-size:15px;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:9px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.flogo img{height:46px;margin-bottom:14px}
+.social{display:flex;gap:10px;margin-top:16px}
+.social a{width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);border-radius:50%;color:#fff}
+.social a:hover{background:var(--red);border-color:var(--red)}
+.fbottom{display:flex;justify-content:space-between;gap:16px;padding-top:22px;font-size:13px}
+
+/* Floating */
+.wa{position:fixed;right:20px;bottom:20px;z-index:1100;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:#20B96B;color:#fff;font-size:29px;text-decoration:none;box-shadow:0 8px 22px rgba(32,185,107,.35)}
+#kxSnow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:900}
+.flake{position:absolute;top:-20px;color:#fff;animation:fall linear infinite;will-change:transform;text-shadow:0 0 4px rgba(11,31,68,.4)}
+@keyframes fall{0%{transform:translate3d(0,-20px,0) rotate(0)}50%{transform:translate3d(30px,50vh,0) rotate(180deg)}100%{transform:translate3d(-20px,110vh,0) rotate(360deg)}}
+
+/* Reveal: simple, once */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+
+@media(max-width:960px){
+  .grid3{grid-template-columns:1fr 1fr}.split,.about,.contact{grid-template-columns:1fr;gap:36px}
+  .steps{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr 1fr}
 }
-
-body {
-    font-family: 'Poppins', sans-serif;
-    background: #f1f4fa;
-    color: #14264e;
-    overflow-x: hidden;
+@media(max-width:820px){
+  .menu-btn{display:block}
+  nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--navy);padding:8px 20px 20px;display:none}
+  nav.open{display:flex}nav a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  nav .login{text-align:center;margin-top:12px;border:0}
 }
-
-/* =========================
-   ANIMATED HERO
-========================= */
-
-.hero {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-
-    background: linear-gradient(
-        125deg,
-        #071b50,
-        #123d91,
-        #d71920,
-        #071b50
-    );
-
-    background-size: 300% 300%;
-    animation: heroGradient 12s ease infinite;
-
-    color: white;
-    text-align: center;
-    padding: 75px 20px 105px;
+@media(max-width:600px){
+  section{padding:64px 0}.hero{padding-top:64px}
+  .grid3,.steps,.panel-grid,.fgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
+  .track-row{flex-direction:column}.track-row .btn{width:100%;justify-content:center}
+  .fbottom{flex-direction:column;text-align:center}
 }
-
-@keyframes heroGradient {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
-.hero::before,
-.hero::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    border: 1px solid rgba(255,255,255,.18);
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-.hero::before {
-    width: 400px;
-    height: 400px;
-    top: -250px;
-    left: -100px;
-    animation: orbit 12s linear infinite;
-}
-
-.hero::after {
-    width: 350px;
-    height: 350px;
-    bottom: -250px;
-    right: -70px;
-    animation: orbit 15s linear infinite reverse;
-}
-
-@keyframes orbit {
-    from { transform: rotate(0deg) scale(1); }
-    50% { transform: rotate(180deg) scale(1.15); }
-    to { transform: rotate(360deg) scale(1); }
-}
-
-.brand {
-    position: relative;
-    z-index: 2;
-    animation: brandReveal 1s ease both;
-}
-
-@keyframes brandReveal {
-    from {
-        opacity: 0;
-        transform: translateY(-35px);
-        filter: blur(8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
-    }
-}
-
-.brand h1 {
-    font-size: clamp(35px, 6vw, 65px);
-    font-weight: 900;
-    letter-spacing: -2px;
-    text-shadow: 0 5px 20px rgba(0,0,0,.2);
-}
-
-.brand h1 span {
-    color: #ff3434;
-    animation: redGlow 3s ease-in-out infinite;
-}
-
-@keyframes redGlow {
-    0%,100% { text-shadow: 0 0 5px transparent; }
-    50% { text-shadow: 0 0 20px rgba(255,50,50,.7); }
-}
-
-.brand h2 {
-    font-size: clamp(19px, 3vw, 29px);
-    font-weight: 600;
-}
-
-.brand p {
-    margin-top: 15px;
-    color: #ffdbdb;
-    letter-spacing: 4px;
-    font-weight: 600;
-    font-size: 13px;
-}
-
-/* =========================
-   MAIN CONTENT
-========================= */
-
-.container {
-    max-width: 1150px;
-    margin: -55px auto 50px;
-    padding: 0 18px;
-    position: relative;
-    z-index: 3;
-
-    animation: contentReveal 1s .2s ease both;
-}
-
-@keyframes contentReveal {
-    from {
-        opacity: 0;
-        transform: translateY(45px) scale(.98);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-/* =========================
-   PRICE CHART CARD
-========================= */
-
-.chart-card {
-    background: rgba(255,255,255,.97);
-    border-radius: 24px;
-    box-shadow: 0 20px 60px rgba(10,35,85,.12);
-    overflow: hidden;
-    border: 1px solid rgba(255,255,255,.8);
-    transition: box-shadow .4s ease;
-}
-
-.chart-card:hover {
-    box-shadow: 0 25px 70px rgba(10,35,85,.17);
-}
-
-/* =========================
-   CHART HEADING
-========================= */
-
-.chart-heading {
-    padding: 35px 20px 28px;
-    text-align: center;
-    animation: headingReveal 1s .5s ease both;
-}
-
-@keyframes headingReveal {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.chart-heading h2 {
-    color: #102f75;
-    font-size: clamp(27px, 4vw, 40px);
-    font-weight: 900;
-    letter-spacing: 2px;
-}
-
-.chart-heading h2::after {
-    content: "";
-    display: block;
-    width: 65px;
-    height: 4px;
-    margin: 10px auto 0;
-    border-radius: 20px;
-    background: linear-gradient(90deg,#102d70,#d71920);
-    animation: lineExpand 1s .8s ease both;
-}
-
-@keyframes lineExpand {
-    from { width: 0; }
-    to { width: 65px; }
-}
-
-.chart-heading p {
-    color: #6b7894;
-    font-size: 14px;
-    margin-top: 12px;
-}
-
-.gst {
-    display: inline-block;
-    background: linear-gradient(120deg,#e4f9ec,#f2fff6);
-    color: #138448;
-    padding: 9px 18px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 700;
-    margin-top: 18px;
-    border: 1px solid #c5eed4;
-    box-shadow: 0 4px 15px rgba(19,132,72,.08);
-    animation: gstPulse 3s ease-in-out infinite;
-}
-
-@keyframes gstPulse {
-    0%,100% { box-shadow: 0 4px 15px rgba(19,132,72,.08); }
-    50% { box-shadow: 0 4px 22px rgba(19,132,72,.22); }
-}
-
-/* =========================
-   SEARCH
-========================= */
-
-.search-area {
-    padding: 5px 25px 25px;
-}
-
-.search-area input {
-    width: 100%;
-    padding: 16px 20px;
-    border: 1px solid #dce4f0;
-    border-radius: 14px;
-    outline: none;
-    background: #f9fbff;
-    font-family: inherit;
-    font-size: 14px;
-    color: #14264e;
-    transition: all .35s ease;
-}
-
-.search-area input:hover {
-    border-color: #9aafd6;
-    background: #fff;
-}
-
-.search-area input:focus {
-    border-color: #17469b;
-    background: white;
-    transform: translateY(-2px);
-    box-shadow:
-        0 0 0 4px rgba(23,70,155,.09),
-        0 8px 20px rgba(23,70,155,.08);
-}
-
-/* =========================
-   PRICE TABLE
-========================= */
-
-.table-wrapper {
-    overflow-x: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #17469b #edf0f6;
-}
-
-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    min-width: 650px;
-}
-
-thead {
-    background: linear-gradient(
-        110deg,
-        #102d70,
-        #17469b,
-        #d71920
-    );
-    background-size: 200% 200%;
-    animation: tableHeader 8s ease infinite;
-    color: white;
-}
-
-@keyframes tableHeader {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
-th {
-    padding: 20px 12px;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: .7px;
-    font-weight: 700;
-}
-
-td {
-    text-align: center;
-    padding: 16px 12px;
-    font-size: 15px;
-    font-weight: 600;
-    border-bottom: 1px solid #edf0f6;
-    transition: background .3s ease, color .3s ease;
-}
-
-tbody tr:nth-child(even) {
-    background: #f5f8ff;
-}
-
-tbody tr {
-    transition: background .3s ease;
-    animation: rowReveal .55s ease both;
-}
-
-tbody tr:nth-child(2) { animation-delay: .04s; }
-tbody tr:nth-child(3) { animation-delay: .08s; }
-tbody tr:nth-child(4) { animation-delay: .12s; }
-tbody tr:nth-child(5) { animation-delay: .16s; }
-tbody tr:nth-child(6) { animation-delay: .20s; }
-tbody tr:nth-child(7) { animation-delay: .24s; }
-tbody tr:nth-child(8) { animation-delay: .28s; }
-tbody tr:nth-child(9) { animation-delay: .32s; }
-tbody tr:nth-child(10) { animation-delay: .36s; }
-
-@keyframes rowReveal {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-tbody tr:hover {
-    background: #eaf0ff;
-}
-
-tbody tr:hover td {
-    color: #102d70;
-}
-
-td:first-child {
-    color: #102f75;
-    font-weight: 800;
-}
-
-.price {
-    color: #172f65;
-}
-
-.price:hover {
-    color: #d71920;
-    background: rgba(215,25,32,.06);
-}
-
-.no-result {
-    display: none;
-    text-align: center;
-    padding: 30px;
-    color: #7a859a;
-}
-
-/* =========================
-   FOOTER
-========================= */
-
-.chart-footer {
-    padding: 28px;
-    text-align: center;
-    background: linear-gradient(120deg,#f8faff,#fff);
-    color: #66738c;
-    font-size: 13px;
-    border-top: 1px solid #edf0f6;
-}
-
-.chart-footer strong {
-    color: #102f75;
-    font-size: 15px;
-}
-
-.bottom-brand {
-    text-align: center;
-    padding: 25px 20px;
-    color: #8190a9;
-    font-size: 12px;
-}
-
-
-/* =========================
-   GO HOME BUTTON
-========================= */
-
-.home-btn {
-    position: absolute;
-    top: 22px;
-    left: 25px;
-    z-index: 5;
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 12px 22px;
-    color: #fff;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 700;
-    border: 1px solid rgba(255,255,255,.45);
-    border-radius: 30px;
-    background: rgba(255,255,255,.13);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 6px 20px rgba(0,0,0,.18);
-    transition: transform .3s ease, background .3s ease, box-shadow .3s ease;
-}
-
-.home-btn:hover {
-    background: linear-gradient(120deg, #d71920, #ff4545);
-    transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(0,0,0,.25);
-}
-
-.home-btn:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 4px;
-}
-
-@media(max-width:600px) {
-    .home-btn {
-        top: 12px;
-        left: 12px;
-        padding: 9px 15px;
-        font-size: 12px;
-    }
-}
-
-/* =========================
-   MOBILE RESPONSIVE
-========================= */
-
-@media(max-width:600px) {
-
-    .hero {
-        padding: 50px 12px 80px;
-    }
-
-    .brand p {
-        font-size: 11px;
-        letter-spacing: 2px;
-    }
-
-    .container {
-        padding: 0 10px;
-        margin-top: -45px;
-    }
-
-    .chart-card {
-        border-radius: 17px;
-    }
-
-    .chart-heading {
-        padding: 27px 12px;
-    }
-
-    .chart-heading h2 {
-        letter-spacing: 1px;
-    }
-
-    .search-area {
-        padding: 5px 14px 20px;
-    }
-
-    .search-area input {
-        padding: 14px;
-    }
-
-    th {
-        font-size: 11px;
-        padding: 16px 8px;
-    }
-
-    td {
-        font-size: 14px;
-        padding: 13px 8px;
-    }
-
-    .chart-footer {
-        padding: 22px 12px;
-    }
-}
-
-/* =========================
-   ACCESSIBILITY
-========================= */
-
-@media(prefers-reduced-motion:reduce) {
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-}
-
+@media(prefers-reduced-motion:reduce){#kxSnow{display:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+.page-hero{padding:72px 0 64px;color:#fff;background:linear-gradient(100deg,rgba(7,20,46,.70),rgba(11,31,68,.25)),url("images/courier-banner.jpg") center/cover}
+.page-hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:800;margin-bottom:14px}
+.page-hero h1 em{font-style:normal;color:#FF6B78}
+.page-hero p{color:#CBD6EB;font-size:17px;max-width:620px}
+.crumb{display:inline-flex;gap:8px;color:#9FB2D4;font-size:13.5px;font-weight:600;margin-bottom:18px;text-decoration:none}
+.crumb a{text-decoration:none}.crumb a:hover{color:#fff}
+.gst{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:8px 16px;border-radius:999px;background:rgba(32,185,107,.16);border:1px solid rgba(32,185,107,.4);color:#7DE3B1;font-size:13px;font-weight:700}
+.chart{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 44px rgba(11,31,68,.08);overflow:hidden}
+.chart-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px 26px;border-bottom:1px solid var(--line)}
+.chart-top h2{font-size:22px;margin:0}
+.chart-top input{width:min(100%,340px);height:48px;padding:0 16px;border:1.5px solid var(--line);border-radius:10px;background:#FAFBFD}
+.chart-top input:focus{border-color:var(--navy2);outline:none;box-shadow:0 0 0 4px rgba(19,48,107,.12)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th{background:var(--navy);color:#fff;padding:16px 14px;font-size:13.5px;font-weight:700;text-align:center}
+th small{display:block;font-weight:500;color:#B9C6DE;font-size:12px}
+td{padding:14px;text-align:center;font-size:15px;font-weight:600;border-bottom:1px solid var(--line)}
+td:first-child{font-weight:800;color:var(--navy)}
+tbody tr:nth-child(even){background:var(--bg)}tbody tr:hover{background:#E9EFFA}
+.no-result{display:none;text-align:center;padding:28px;color:var(--muted)}
+.note{padding:20px 26px;color:var(--muted);font-size:14px;background:var(--bg)}
+.rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.review{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:32px;border-left:4px solid var(--red)}
+.stars{color:#F5A623;letter-spacing:4px;font-size:18px;margin-bottom:16px}
+.review blockquote{font-size:17px;color:var(--ink);margin-bottom:24px}
+.who{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);padding-top:18px}
+.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:800}
+.who h3{font-size:15px;color:var(--navy)}.who p{font-size:13px;color:var(--muted)}
+.invite{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:var(--navy);color:#fff;border-radius:var(--r);padding:32px}
+.invite h3{font-size:20px;margin-bottom:8px}.invite p{color:#B9C6DE;margin-bottom:20px;font-size:15px}
+nav a.cur{opacity:1;border-bottom:2px solid var(--red)}
+@media(max-width:820px){nav a.cur{border-bottom:1px solid rgba(255,255,255,.08)}}
+@media(max-width:700px){.rgrid{grid-template-columns:1fr}.page-hero{padding:52px 0 48px}}
 </style>
 </head>
-
 <body>
-
-<!-- HEADER -->
-
-<header class="hero">
-
-    <a href="index.html" class="home-btn" aria-label="Go to home page">
-        <span aria-hidden="true">⌂</span> Go Home
-    </a>
-
-    <div class="brand">
-
-        <h1>Kerala <span>Xpress</span></h1>
-
-        <h2>Courier Services</h2>
-
-        <p>FAST • SAFE • RELIABLE</p>
-
-    </div>
-
+<div class="xmas" id="xmas">🎄 Merry Christmas &amp; Happy New Year from Kerala Xpress! Ship early for holiday deliveries.</div>
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo"><img src="images/kerala-xpress-logo.png" alt="Kerala Xpress"></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+    <nav id="nav">
+      <a href="index.html#about">About</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#tracking">Tracking</a>
+      <a href="price-chart.html" class="cur">Price Chart</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="careers.html">Careers</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="https://erp.keralaxpress.com/web/login" target="_blank" rel="noopener noreferrer" class="login">Seller Login</a>
+    </nav>
+  </div>
 </header>
 
-
-<!-- MAIN CONTENT -->
-
-<main class="container">
-
-<div class="chart-card">
-
-    <!-- TITLE -->
-
-    <div class="chart-heading">
-
-        <h2>COURIER PRICE CHART</h2>
-
-        <p>Transparent pricing. Reliable delivery.</p>
-
-        <span class="gst">
-            ✓ ALL RATES INCLUSIVE OF GST
-        </span>
-
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a> / Price chart</div>
+    <h1>Courier price chart</h1>
+    <p>Transparent pricing. Reliable delivery. Find the rate for your parcel weight and destination.</p>
+    <span class="gst"><i class="fa-solid fa-circle-check"></i> All rates inclusive of GST</span>
+  </div>
+</section>
+<section class="alt" style="padding:56px 0 80px">
+  <div class="wrap">
+    <div class="chart">
+      <div class="chart-top">
+        <h2>Rates by weight</h2>
+        <input type="text" id="searchWeight" placeholder="Search weight, e.g. 500, 1000, 5000" aria-label="Search weight" autocomplete="off" oninput="searchTable()">
+      </div>
+      <div class="tw">
+      <table id="priceTable">
+        <thead><tr>
+          <th>Weight<small>Up to grams</small></th>
+          <th>Local<small>₹</small></th>
+          <th>Within State<small>₹</small></th>
+          <th>Zone / Metro<small>₹</small></th>
+          <th>Other States<small>₹</small></th>
+        </tr></thead>
+        <tbody>
+        <tr><td>500</td><td>31</td><td>37</td><td>40</td><td>41</td></tr>
+        <tr><td>1,000</td><td>37</td><td>52</td><td>61</td><td>67</td></tr>
+        <tr><td>1,500</td><td>42</td><td>68</td><td>82</td><td>94</td></tr>
+        <tr><td>2,000</td><td>53</td><td>94</td><td>118</td><td>135</td></tr>
+        <tr><td>3,000</td><td>67</td><td>118</td><td>147</td><td>171</td></tr>
+        <tr><td>4,000</td><td>81</td><td>142</td><td>178</td><td>207</td></tr>
+        <tr><td>5,000</td><td>95</td><td>166</td><td>207</td><td>241</td></tr>
+        <tr><td>6,000</td><td>114</td><td>188</td><td>236</td><td>277</td></tr>
+        <tr><td>7,000</td><td>131</td><td>212</td><td>265</td><td>313</td></tr>
+        <tr><td>8,000</td><td>148</td><td>236</td><td>296</td><td>349</td></tr>
+        <tr><td>9,000</td><td>167</td><td>260</td><td>325</td><td>383</td></tr>
+        <tr><td>10,000</td><td>184</td><td>284</td><td>354</td><td>419</td></tr>
+        <tr><td>12,000</td><td>220</td><td>330</td><td>414</td><td>489</td></tr>
+        <tr><td>15,000</td><td>273</td><td>402</td><td>501</td><td>595</td></tr>
+        <tr><td>20,000</td><td>362</td><td>520</td><td>650</td><td>773</td></tr>
+        <tr><td>25,000</td><td>449</td><td>638</td><td>797</td><td>949</td></tr>
+        <tr><td>30,000</td><td>538</td><td>756</td><td>944</td><td>1,127</td></tr>
+        <tr><td>35,000</td><td>627</td><td>874</td><td>1,091</td><td>1,303</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="no-result" id="noResult">No matching weight found.</div>
+      <div class="note">All prices are inclusive of GST. Fast, safe and reliable delivery by Kerala Xpress Courier Services.</div>
     </div>
-
-
-    <!-- SEARCH -->
-
-    <div class="search-area">
-
-        <input
-            type="text"
-            id="searchWeight"
-            placeholder="Search weight... e.g. 500, 1000, 5000"
-            autocomplete="off"
-            oninput="searchTable()">
-
-    </div>
-
-
-    <!-- PRICE TABLE -->
-
-    <div class="table-wrapper">
-
-        <table id="priceTable">
-
-            <thead>
-
-                <tr>
-                    <th>Weight<br>(Up to grams)</th>
-                    <th>Local<br>₹</th>
-                    <th>Within State<br>₹</th>
-                    <th>Zone / Metro<br>₹</th>
-                    <th>Other States<br>₹</th>
-                </tr>
-
-            </thead>
-
-            <tbody>
-
-                <tr>
-                    <td>500</td>
-                    <td class="price">31</td>
-                    <td class="price">37</td>
-                    <td class="price">40</td>
-                    <td class="price">41</td>
-                </tr>
-
-                <tr>
-                    <td>1,000</td>
-                    <td>37</td>
-                    <td>52</td>
-                    <td>61</td>
-                    <td>67</td>
-                </tr>
-
-                <tr>
-                    <td>1,500</td>
-                    <td>42</td>
-                    <td>68</td>
-                    <td>82</td>
-                    <td>94</td>
-                </tr>
-
-                <tr>
-                    <td>2,000</td>
-                    <td>53</td>
-                    <td>94</td>
-                    <td>118</td>
-                    <td>135</td>
-                </tr>
-
-                <tr>
-                    <td>3,000</td>
-                    <td>67</td>
-                    <td>118</td>
-                    <td>147</td>
-                    <td>171</td>
-                </tr>
-
-                <tr>
-                    <td>4,000</td>
-                    <td>81</td>
-                    <td>142</td>
-                    <td>178</td>
-                    <td>207</td>
-                </tr>
-
-                <tr>
-                    <td>5,000</td>
-                    <td>95</td>
-                    <td>166</td>
-                    <td>207</td>
-                    <td>241</td>
-                </tr>
-
-                <tr>
-                    <td>6,000</td>
-                    <td>114</td>
-                    <td>188</td>
-                    <td>236</td>
-                    <td>277</td>
-                </tr>
-
-                <tr>
-                    <td>7,000</td>
-                    <td>131</td>
-                    <td>212</td>
-                    <td>265</td>
-                    <td>313</td>
-                </tr>
-
-                <tr>
-                    <td>8,000</td>
-                    <td>148</td>
-                    <td>236</td>
-                    <td>296</td>
-                    <td>349</td>
-                </tr>
-
-                <tr>
-                    <td>9,000</td>
-                    <td>167</td>
-                    <td>260</td>
-                    <td>325</td>
-                    <td>383</td>
-                </tr>
-
-                <tr>
-                    <td>10,000</td>
-                    <td>184</td>
-                    <td>284</td>
-                    <td>354</td>
-                    <td>419</td>
-                </tr>
-
-                <tr>
-                    <td>12,000</td>
-                    <td>220</td>
-                    <td>330</td>
-                    <td>414</td>
-                    <td>489</td>
-                </tr>
-
-                <tr>
-                    <td>15,000</td>
-                    <td>273</td>
-                    <td>402</td>
-                    <td>501</td>
-                    <td>595</td>
-                </tr>
-
-                <tr>
-                    <td>20,000</td>
-                    <td>362</td>
-                    <td>520</td>
-                    <td>650</td>
-                    <td>773</td>
-                </tr>
-
-                <tr>
-                    <td>25,000</td>
-                    <td>449</td>
-                    <td>638</td>
-                    <td>797</td>
-                    <td>949</td>
-                </tr>
-
-                <tr>
-                    <td>30,000</td>
-                    <td>538</td>
-                    <td>756</td>
-                    <td>944</td>
-                    <td>1,127</td>
-                </tr>
-
-                <tr>
-                    <td>35,000</td>
-                    <td>627</td>
-                    <td>874</td>
-                    <td>1,091</td>
-                    <td>1,303</td>
-                </tr>
-
-            </tbody>
-
-        </table>
-
-        <div class="no-result" id="noResult">
-            No matching weight found.
-        </div>
-
-    </div>
-
-
-    <!-- FOOTER -->
-
-    <div class="chart-footer">
-
-        <strong>Kerala Xpress Courier Services</strong>
-
-        <br>
-
-        Fast • Safe • Reliable
-
-        <br>
-
-        All prices are inclusive of GST.
-
-    </div>
-
-</div>
-
-
-<div class="bottom-brand">
-
-    © Kerala Xpress Courier Services. All Rights Reserved.
-
-</div>
-
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2>Ready to start shipping?</h2>
+    <p>Create your free seller account and book your first shipment today.</p>
+    <a class="btn btn-red" href="https://erp.keralaxpress.com/seller/signup" target="_blank" rel="noopener noreferrer">Register now</a>
+  </div>
+</section>
 </main>
-
-
-<!-- SEARCH SCRIPT -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="flogo"><img src="images/kerala-xpress-logo.png" alt="Kerala Xpress"><p>Pan-India courier and shipping solutions for e-commerce sellers.</p>
+        <div class="social">
+          <a href="https://www.instagram.com/keralaxpress_courier?lqvp=N2prdDFjbnV6b3Y=" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/share/1JnbfUbZJ6/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.linkedin.com/company/keralaxpress/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div></div>
+      <div><h4>Quick links</h4><ul><li><a href="index.html#about">About</a></li><li><a href="price-chart.html">Price chart</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="careers.html">Careers</a></li><li><a href="index.html#faq">FAQ</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="index.html#services">Pan-India delivery</a></li><li><a href="index.html#services">COD management</a></li><li><a href="index.html#tracking">Tracking</a></li><li><a href="https://erp.keralaxpress.com/web/login" target="_blank" rel="noopener noreferrer">Seller login</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li>Moonnupeedika, Thrissur, Kerala</li><li><a href="tel:+919400662693">+91 94006 62693</a></li><li><a href="mailto:info@keralaxpress.com">info@keralaxpress.com</a></li></ul></div>
+    </div>
+    <div class="fbottom"><span>&copy; 2026 Kerala Xpress Logistics. All rights reserved.</span><span><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms of Service</a></span></div>
+  </div>
+</footer>
+<a href="https://wa.me/919400662693?text=Hello%20Kerala%20Xpress,%20I%20need%20assistance." class="wa" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<div id="kxSnow" aria-hidden="true"></div>
 
 <script>
-
-function searchTable() {
-
-    const input = document
-        .getElementById("searchWeight")
-        .value
-        .toLowerCase()
-        .replace(/,/g, "")
-        .trim();
-
-    const rows = document.querySelectorAll(
-        "#priceTable tbody tr"
-    );
-
-    let visible = 0;
-
-    rows.forEach(row => {
-
-        const weight = row.cells[0]
-            .textContent
-            .toLowerCase()
-            .replace(/,/g, "");
-
-        const match = weight.includes(input);
-
-        row.style.display = match ? "" : "none";
-
-        if (match) {
-            visible++;
-        }
-
-    });
-
-    document.getElementById("noResult").style.display =
-        visible === 0 ? "block" : "none";
-
+function searchTable(){
+  var q=document.getElementById("searchWeight").value.toLowerCase().replace(/,/g,"").trim();
+  var rows=document.querySelectorAll("#priceTable tbody tr"),v=0;
+  rows.forEach(function(r){var ok=r.cells[0].textContent.toLowerCase().replace(/,/g,"").includes(q);r.style.display=ok?"":"none";if(ok)v++});
+  document.getElementById("noResult").style.display=v===0?"block":"none";
 }
-
+document.addEventListener("DOMContentLoaded",function(){
+  var nav=document.getElementById("nav"),mb=document.getElementById("menuBtn");
+  mb.addEventListener("click",function(){var o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
+  var rv=document.querySelectorAll(".rv");
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});rv.forEach(function(el){io.observe(el)})}else rv.forEach(function(el){el.classList.add("in")});
+  var d=new Date(),m=d.getMonth(),day=d.getDate(),season=(m===11&&day>=15)||(m===0&&day<=5),snow=document.getElementById("kxSnow");
+  if(season){document.getElementById("xmas").classList.add("on");
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var n=innerWidth<760?14:24;
+      for(var i=0;i<n;i++){var f=document.createElement("span");f.className="flake";f.textContent="❄";f.style.left=Math.random()*100+"%";f.style.fontSize=(9+Math.random()*10)+"px";f.style.opacity=(.45+Math.random()*.4).toFixed(2);f.style.animationDuration=(12+Math.random()*12)+"s";f.style.animationDelay=(-Math.random()*20)+"s";snow.appendChild(f)}}
+  }else snow.remove();
+});
 </script>
-
 </body>
 </html>
-
